@@ -1,0 +1,34 @@
+* Common-Emitter BJT Amplifier Test Circuit
+
+* Power Supplies
+Vcc vcc 0 12.0
+Vbb bbias 0 2.2
+
+* Input AC Signal with DC bias
+Vin in 0 SIN(0 0.01 1k)
+
+* Biasing and Coupling Resistors
+R1 vcc bbias 39k
+R2 bbias 0 10k
+Rc vcc coll 3.3k
+Re emitter 0 1.2k
+
+* Coupling and Bypass Capacitors
+C1 in bbias 10u
+C2 coll out 10u
+CE emitter 0 47u
+
+* Load Resistor
+Rload out 0 10k
+
+* Transistor
+Q1 coll bbias emitter mynpn
+
+* BJT Model Definition
+.model mynpn NPN (IS=1e-16 BF=150 BR=1)
+
+* Analysis Directives
+.op
+.tf V(out) Vin
+.tran 10u 5ms
+.end
