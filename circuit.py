@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from .elements import (
+from elements import (
     BJT,
     MOSFET,
     Capacitor,
@@ -15,7 +15,7 @@ from .elements import (
     Resistor,
     VoltageSource,
 )
-from .errors import NetlistError
+from errors import NetlistError
 
 GROUND_NAMES = ("0", "gnd")
 

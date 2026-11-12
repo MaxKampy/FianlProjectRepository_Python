@@ -6,11 +6,10 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from .circuit import Circuit
-from .elements import Context, VoltageSource
-from .errors import ConvergenceError, NetlistError
-from .solver import DEFAULT_MAX_ITER, DEFAULT_TOL, _linear_solve, newton_solve, solve_dc
-
+from circuit import Circuit
+from elements import Context, VoltageSource
+from errors import ConvergenceError, NetlistError
+from solver import DEFAULT_MAX_ITER, DEFAULT_TOL, _linear_solve, newton_solve, solve_dc
 
 @dataclass
 class OperatingPoint:

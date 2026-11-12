@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .analysis import (
+from analysis import (
     OperatingPoint,
     SweepResult,
     TransientResult,
@@ -18,9 +18,9 @@ from .analysis import (
     sweep_values,
     transient,
 )
-from .circuit import Circuit
-from .errors import TransistorLabError
-from .parser import parse_file
+from circuit import Circuit
+from errors import TransistorLabError
+from parser import parse_file
 
 
 def format_operating_point(op: OperatingPoint) -> str:

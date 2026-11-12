@@ -21,7 +21,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 
-from .errors import NetlistError
+from errors import NetlistError
 
 VT = 0.025852          # thermal voltage kT/q at 300 K, in volts
 _EXP_LIMIT = 40.0      # exponent beyond which exp() is continued linearly

@@ -26,8 +26,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from .circuit import Circuit
-from .elements import (
+from circuit import Circuit
+from elements import (
     BJT,
     DC,
     MOSFET,
@@ -41,8 +41,8 @@ from .elements import (
     VoltageSource,
     make_model,
 )
-from .errors import NetlistError
-from .units import parse_value
+from errors import NetlistError
+from units import parse_value
 
 
 def _logical_lines(text: str) -> list[tuple[int, str]]:
