@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from elements import (
+from .elements import (
     BJT,
     MOSFET,
     Capacitor,
@@ -15,7 +15,7 @@ from elements import (
     Resistor,
     VoltageSource,
 )
-from errors import NetlistError
+from .errors import NetlistError
 
 GROUND_NAMES = ("0", "gnd")
 
@@ -160,7 +160,7 @@ class Circuit:
                 a, b = element.idx
                 va = x[a] if a >= 0 else 0.0
                 vb = x[b] if b >= 0 else 0.0
-                state[name] = (va - vb, 0.0)
+                state[name] = (float(va - vb), 0.0)
         return state
 
     def update_capacitor_state(self, x: np.ndarray, ctx: Context) -> None:

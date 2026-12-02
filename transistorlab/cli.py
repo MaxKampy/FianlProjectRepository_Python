@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from analysis import (
+from .analysis import (
     OperatingPoint,
     SweepResult,
     TransientResult,
@@ -18,9 +18,9 @@ from analysis import (
     sweep_values,
     transient,
 )
-from circuit import Circuit
-from errors import TransistorLabError
-from parser import parse_file
+from .circuit import Circuit
+from .errors import TransistorLabError
+from .parser import parse_file
 
 
 def format_operating_point(op: OperatingPoint) -> str:
@@ -82,12 +82,11 @@ def save_sweep_outputs(results: list[SweepResult], base: Path, csv_on: bool, plo
                 label = ", ".join(f"{k}={v:g} V" for k, v in r.fixed.items())
                 ax.plot(r.values, -r.currents[first.source], label=label)
             ax.set_ylabel(f"current supplied by {first.source} (A)")
-            ax.legend()
         else:
             for name, values in first.nodes.items():
                 ax.plot(first.values, values, label=f"V({name})")
             ax.set_ylabel("node voltage (V)")
-            ax.legend()
+        ax.legend()
         ax.set_xlabel(f"{first.source} (V)")
         ax.set_title("DC sweep")
         ax.grid(True)
@@ -129,9 +128,10 @@ def run_analyses(
     csv_on: bool = False,
     plot_on: bool = False,
     method: str | None = None,
-    out=sys.stdout,
+    out=None,
 ) -> None:
-    """Run every analysis requested in the netlist, printing results to ``out``."""
+    """Run every analysis requested in the netlist, printing results to ``out`` (default: stdout)."""
+    out = out if out is not None else sys.stdout
     analyses = circuit.analyses or [{"type": "op"}]
     for spec in analyses:
         kind = spec["type"]

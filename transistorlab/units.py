@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from errors import NetlistError
+from .errors import NetlistError
 
 _SUFFIXES = {
     "t": 1e12,

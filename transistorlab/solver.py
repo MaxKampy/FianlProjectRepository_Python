@@ -3,9 +3,9 @@ from __future__ import annotations
 
 import numpy as np
 
-from circuit import Circuit
-from elements import Context, VoltageSource
-from errors import ConvergenceError, SingularCircuitError
+from .circuit import Circuit
+from .elements import Context, VoltageSource
+from .errors import ConvergenceError, SingularCircuitError
 
 DEFAULT_TOL = 1e-10
 DEFAULT_MAX_ITER = 100

@@ -1,0 +1,6 @@
+* RC low-pass step response (time constant 1 ms), trapezoidal integration.
+V1 in 0 PULSE(0 5 0 100u 100u 1 0)
+R1 in out 1k
+C1 out 0 1u
+.tran 20u 5m trap
+.end

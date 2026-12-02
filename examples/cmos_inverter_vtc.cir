@@ -1,0 +1,9 @@
+* CMOS inverter voltage transfer curve.
+VDD vdd 0 3.3
+VIN in 0 0
+MP out in vdd pmos1 W=20u L=1u
+MN out in 0 nmos1 W=10u L=1u
+.model nmos1 NMOS (VTO=0.7 KP=100u LAMBDA=0.02)
+.model pmos1 PMOS (VTO=-0.7 KP=40u LAMBDA=0.02)
+.dc VIN 0 3.3 0.01
+.end

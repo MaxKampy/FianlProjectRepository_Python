@@ -1,0 +1,12 @@
+* NPN common-emitter stage with emitter degeneration, base driven directly by VIN.
+* .op reports the bias point and transistor region; .tf reports the DC small-signal
+* gain, which is close to -RC / (RE + 1/gm) = about -2.1.
+VCC vcc 0 12
+VIN b 0 1.7
+RC vcc c 2.2k
+RE e 0 1k
+Q1 c b e npn1
+.model npn1 NPN (IS=1e-15 BF=100 BR=1)
+.op
+.tf c VIN
+.end

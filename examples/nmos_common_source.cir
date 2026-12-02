@@ -1,0 +1,9 @@
+* Resistor-loaded NMOS common-source stage.
+VDD vdd 0 5
+VIN g 0 1.5
+RD vdd d 10k
+M1 d g 0 nmos1 W=20u L=2u
+.model nmos1 NMOS (VTO=0.7 KP=110u LAMBDA=0.04)
+.op
+.tf d VIN
+.end

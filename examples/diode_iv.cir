@@ -1,0 +1,7 @@
+* Diode driven through a 1k resistor; sweep the supply from 0 to 10 V.
+V1 in 0 0
+R1 in d 1k
+D1 d 0 dmod
+.model dmod D (IS=1e-14 N=1)
+.dc V1 0 10 0.1
+.end

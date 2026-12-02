@@ -1,0 +1,10 @@
+* CMOS inverter driving a 1 pF load; the input rises at 1 ns and falls at 11.2 ns.
+VDD vdd 0 3.3
+VIN in 0 PULSE(0 3.3 1n 0.2n 0.2n 10n 0)
+MP out in vdd pmos1 W=20u L=1u
+MN out in 0 nmos1 W=10u L=1u
+CL out 0 1p
+.model nmos1 NMOS (VTO=0.7 KP=100u LAMBDA=0.02)
+.model pmos1 PMOS (VTO=-0.7 KP=40u LAMBDA=0.02)
+.tran 10p 25n trap
+.end
